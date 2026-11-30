@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case File · Dispute with NatWest Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f3ec;--surface:#ffffff;--ink:#15171f;--muted:#5b6172;--line:#e5e0d3;
+  --accent:#6d5efc;--accent-2:#ff7a59;--accent-3:#14b8a6;
+  --grad:linear-gradient(120deg,#6d5efc 0%,#e0457b 50%,#ff7a59 100%);
+  --shadow:0 18px 40px -22px rgba(21,23,31,.35);
+  --head-bg:rgba(246,243,236,.85);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0d15;--surface:#141827;--ink:#f3f1ea;--muted:#9ca3b8;--line:#262c40;
+    --shadow:0 18px 40px -20px rgba(0,0,0,.8);--head-bg:rgba(11,13,21,.85);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0d15;--surface:#141827;--ink:#f3f1ea;--muted:#9ca3b8;--line:#262c40;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.8);--head-bg:rgba(11,13,21,.85);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head-bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--grad);position:relative;box-shadow:0 6px 16px -6px #e0457b}
+.mark::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.nav{display:flex;gap:6px}
+.nav a{text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 14px;border-radius:999px;color:var(--muted);transition:.25s}
+.nav a:hover{color:var(--ink);background:var(--surface)}
+.nav a.active{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* buttons + tags */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem Inter,system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.primary:hover{box-shadow:0 14px 30px -12px rgba(109,94,252,.7)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:9px 14px;font-size:.85rem;border-radius:10px}
+.btn.wide{width:100%}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:4px 10px;border-radius:999px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(56px,10vw,120px) 0 clamp(48px,8vw,80px)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:float 16s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#6d5efc;top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:#ff7a59;top:-40px;right:-100px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:#14b8a6;bottom:-160px;left:35%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.1)}}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#14b8a6;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}70%{box-shadow:0 0 0 8px rgba(20,184,166,0)}100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}}
+.display{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;margin:22px 0 18px;line-height:1.02}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:var(--muted);max-width:58ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;white-space:nowrap}
+.track{display:flex;width:max-content;animation:ticker 30s linear infinite}
+.group{display:flex;gap:48px;padding:16px 24px 16px 0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--muted)}
+.group span{display:inline-flex;align-items:center;gap:48px}
+.group span::after{content:"\2726";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.num{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;line-height:1}
+.stat p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+
+/* sections */
+.section{padding:clamp(48px,8vw,88px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.glass:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(109,94,252,.16),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.glass h3{font-size:1.25rem}
+.glass p{color:var(--muted);margin:0;font-size:.95rem}
+.glass .ico{font-size:1.6rem;margin-bottom:12px}
+.brief{margin-top:18px;padding:28px;border-radius:22px;background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.brief::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--grad);opacity:.5;filter:blur(30px)}
+.brief p{position:relative;margin:0;max-width:72ch;opacity:.92}
+.ph{background:rgba(255,255,255,.14);padding:2px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.9em}
+
+/* timeline */
+.timeline{position:relative;padding-left:28px;display:grid;gap:14px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2),var(--accent-3));border-radius:2px}
+.tl-item{position:relative;display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.tl-item:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+.tl-item::before{content:"";position:absolute;left:-27px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.tl-date{font-size:.8rem;color:var(--muted);font-weight:600}
+.tl-title{font-weight:600}
+
+/* band */
+.band{margin:40px auto 0;padding:40px;border-radius:28px;background:var(--grad);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden;max-width:1120px}
+.band h2{color:#fff;margin:0;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.band p{margin:6px 0 0;opacity:.9}
+.band .btn{background:#fff;color:#15171f;border:0}
+
+/* documents page */
+.page-head{padding:clamp(40px,7vw,72px) 0 8px}
+.page-head h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;margin:6px 0 12px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:20px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .85rem Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.2s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.sort-wrap{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);font-weight:600}
+select.sort{font:600 .85rem Inter,system-ui,sans-serif;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding-bottom:80px}
+.card{--c:var(--accent);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 60ms);transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card time{font-size:.8rem;color:var(--muted);font-weight:500}
+.card h3{font-size:1.2rem;margin-top:4px}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--c)}
+.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.card-actions{display:flex;gap:8px;margin-top:8px}
+.empty{color:var(--muted);padding:40px 0}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* document viewer */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--grad);z-index:30;transition:width .1s linear}
+.back{display:inline-block;margin:36px 0 18px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem}
+.back:hover{color:var(--ink)}
+.doc-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;padding-bottom:80px;align-items:start}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,56px);box-shadow:var(--shadow);animation:rise .7s both}
+.paper-head{--c:var(--accent);border-bottom:1px dashed var(--line);padding-bottom:24px;margin-bottom:24px}
+.paper-head h1{font-size:clamp(2rem,5vw,3rem);margin:14px 0 10px}
+.meta{color:var(--muted);margin:0;font-size:.92rem}
+.paper p{font-size:1.04rem;line-height:1.75;max-width:66ch}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);display:grid;gap:16px}
+.side-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.side-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.fine{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.pn{display:grid;gap:10px}
+.pn a{font-size:.92rem;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);transition:.2s}
+.pn a:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+
+/* footer */
+.foot{padding:32px 0 48px;color:var(--muted);font-size:.85rem;text-align:center}
+
+/* responsive */
+@media (max-width:860px){
+  .bg-grid{grid-template-columns:1fr 1fr}
+  .bg-grid .glass:last-child{grid-column:1 / -1}
+}
+@media (max-width:820px){
+  .doc-layout{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .head-inner{height:58px}
+  .nav a{padding:7px 10px;font-size:.85rem}
+  .stats{grid-template-columns:1fr;margin-top:40px}
+  .stat{display:flex;align-items:baseline;gap:12px}
+  .stat p{margin:0}
+  .bg-grid{grid-template-columns:1fr}
+  .band{padding:28px}
+  .side{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .card-actions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a href="#home" class="brand"><span class="mark"></span><span>Case File</span></a>
+    <nav class="nav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#documents" data-nav="documents">Documents</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="wrap foot">Proof of concept · Placeholder content · Replace with final documents before publishing</footer>
+
+<div class="progress" id="progress"></div>
+
+<script>
+const CATS = {
+  Account:'#6d5efc', Correspondence:'#14b8a6', Complaints:'#ff7a59',
+  Statements:'#3b82f6', Legal:'#e0457b', Evidence:'#d99a00'
+};
+
+const DOCS = [
+  {id:'doc-01', date:'2025-01-14', cat:'Account', title:'Account Opening Confirmation', summary:'Confirmation of the account details and terms recorded at the start of the relationship.'},
+  {id:'doc-02', date:'2025-02-03', cat:'Correspondence', title:'Initial Query to the Bank', summary:'First written query raising questions about activity on the account.'},
+  {id:'doc-03', date:'2025-02-20', cat:'Correspondence', title:'Bank’s Reply to Initial Query', summary:'The bank’s response to the first query, received after the initial correspondence.'},
+  {id:'doc-04', date:'2025-03-11', cat:'Complaints', title:'Formal Complaint: Stage One', summary:'Formal complaint setting out the concerns raised and the outcome being sought.'},
+  {id:'doc-05', date:'2025-03-28', cat:'Complaints', title:'Acknowledgement of Complaint', summary:'Confirmation that the complaint had been logged and was under review.'},
+  {id:'doc-06', date:'2025-04-16', cat:'Statements', title:'Statement of Account: Jan to Mar 2025', summary:'Account statement covering the first quarter of 2025.'},
+  {id:'doc-07', date:'2025-05-02', cat:'Evidence', title:'Schedule of Disputed Items', summary:'A schedule listing each disputed item, with dates and amounts.'},
+  {id:'doc-08', date:'2025-05-19', cat:'Complaints', title:'Final Response Letter', summary:'The bank’s final response to the stage one complaint.'},
+  {id:'doc-09', date:'2025-06-06', cat:'Correspondence', title:'Request for Call Recordings', summary:'Request for copies of recorded calls relating to the matters in dispute.'},
+  {id:'doc-10', date:'2025-06-24', cat:'Legal', title:'Escalation Letter', summary:'Letter escalating the matter for review by an independent body.'},
+  {id:'doc-11', date:'2025-07-15', cat:'Statements', title:'Statement of Account: Apr to Jun 2025', summary:'Account statement covering the second quarter of 2025.'},
+  {id:'doc-12', date:'2025-08-01', cat:'Evidence', title:'Email Chain Following Branch Visit', summary:'Email exchange following a visit to the branch to discuss the account.'},
+  {id:'doc-13', date:'2025-08-22', cat:'Correspondence', title:'Follow-Up on Outstanding Reply', summary:'Follow-up letter requesting a response to earlier correspondence.'},
+  {id:'doc-14', date:'2025-09-10', cat:'Legal', title:'Letter Before Action', summary:'Pre-action letter setting out the position and a deadline for response.'},
+  {id:'doc-15', date:'2025-09-30', cat:'Correspondence', title:'Bank’s Reply to Pre-Action Letter', summary:'The bank’s written reply to the pre-action letter.'},
+  {id:'doc-16', date:'2025-10-14', cat:'Statements', title:'Statement of Account: Jul to Sep 2025', summary:'Account statement covering the third quarter of 2025.'},
+  {id:'doc-17', date:'2025-11-05', cat:'Evidence', title:'Chronology of Key Events', summary:'A timeline of key events prepared to support the matter.'},
+  {id:'doc-18', date:'2025-12-12', cat:'Complaints', title:'Second Complaint', summary:'A further complaint about related matters that were not resolved earlier.'},
+  {id:'doc-19', date:'2026-01-20', cat:'Legal', title:'Response Deadline Notice', summary:'Notice confirming the date by which a response was due.'},
+  {id:'doc-20', date:'2026-02-18', cat:'Correspondence', title:'Most Recent Correspondence', summary:'The most recent correspondence on file at the time of publishing.'}
+];
+
+const state = { cat:'All', sort:'asc' };
+const app = document.getElementById('app');
+const progress = document.getElementById('progress');
+
+function fmt(d){
+  return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+function slug(s){
+  return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+}
+function bodyOf(d){
+  return [
+    d.summary,
+    'Placeholder content. In the live site this area would hold the full text of the document or an embedded PDF viewer, and the download button would serve the original file from the media library.',
+    'Reference ' + d.id.toUpperCase() + ' · Dated ' + fmt(d.date) + '.'
+  ];
+}
+
+function card(d, i){
+  return `
+    <article class="card" style="--i:${i};--c:${CATS[d.cat]}">
+      <div class="card-top"><span class="tag">${d.cat}</span><time>${fmt(d.date)}</time></div>
+      <h3><a href="#${d.id}">${d.title}</a></h3>
+      <p>${d.summary}</p>
+      <div class="card-actions">
+        <a class="btn sm" href="#${d.id}">Read</a>
+        <button class="btn sm ghost" data-dl="${d.id}">Download</button>
+      </div>
+    </article>`;
+}
+
+function homeView(){
+  const years = new Set(DOCS.map(d => d.date.slice(0,4))).size;
+  const cats = new Set(DOCS.map(d => d.cat)).size;
+  const items = ['20 documents','Chronological order','Read online','Download anytime','Mobile ready','Built for clarity'];
+  const group = items.map(t => `<span>${t}</span>`).join('');
+  return `
+    <section class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="wrap">
+        <span class="eyebrow">Dispute with NatWest Bank · Document archive</span>
+        <h1 class="display">Every document.<br><span class="grad">One place.</span></h1>
+        <p class="lead">A clean, searchable record of correspondence, complaints, statements and evidence. Read each document on screen or download a copy in one click.</p>
+        <div class="cta">
+          <a class="btn primary" href="#documents">Browse all ${DOCS.length} documents →</a>
+          <button class="btn ghost" data-scroll="background">Read the background</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num" data-count="${DOCS.length}">${DOCS.length}</div><p>documents published</p></div>
+          <div class="stat"><div class="num" data-count="${cats}">${cats}</div><p>categories of record</p></div>
+          <div class="stat"><div class="num" data-count="${years}">${years}</div><p>years of correspondence</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="track">
+        <div class="group">${group}</div>
+        <div class="group">${group}</div>
+      </div>
+    </div>
+
+    <section class="section" id="background">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="kicker">The background</span><h2>Why this archive exists</h2></div>
+        </div>
+        <div class="bg-grid">
+          <div class="glass"><div class="ico">🗂️</div><h3>One reference point</h3><p>A single public home for every document in the matter, so nothing has to be pieced together from emails and attachments.</p></div>
+          <div class="glass"><div class="ico">🧭</div><h3>Ordered by date</h3><p>Correspondence, complaints, statements and evidence are arranged chronologically, so the sequence of events is easy to follow.</p></div>
+          <div class="glass"><div class="ico">📥</div><h3>Read or keep</h3><p>Open any document to read it on screen, or download a copy for your own records at any time, on any device.</p></div>
+        </div>
+        <div class="brief">
+          <p><strong>The dispute in brief.</strong> <span class="ph">[Insert a short, factual summary here: who is involved, when the matter began, what was raised with the bank, and the outcome being sought.]</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="kicker">Timeline</span><h2>Where the record begins</h2></div>
+          <a class="btn ghost sm" href="#documents">See the full list →</a>
+        </div>
+        <div class="timeline">
+          ${DOCS.slice(0,5).map(d => `
+            <a class="tl-item" href="#${d.id}" style="--c:${CATS[d.cat]}">
+              <span class="tl-date">${fmt(d.date)} · ${d.cat}</span>
+              <span class="tl-title">${d.title}</span>
+            </a>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:40px">
+      <div class="band">
+        <div>
+          <h2>Ready to review the file?</h2>
+          <p>Start with the first document, or jump straight to the one you need.</p>
+        </div>
+        <a class="btn" href="#documents">Open the library →</a>
+      </div>
+    </section>`;
+}
+
+function docsView(){
+  const list = DOCS
+    .filter(d => state.cat === 'All' || d.cat === state.cat)
+    .sort((a,b) => state.sort === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+  const cats = ['All', ...Object.keys(CATS)];
+  return `
+    <section class="wrap">
+      <div class="page-head">
+        <span class="kicker">Document library</span>
+        <h1>Read it, or take it with you.</h1>
+        <p class="lead" style="margin:0">Documents are listed by date. Filter by type, or switch the order to see the latest first.</p>
+      </div>
+      <div class="controls">
+        <div class="chips">
+          ${cats.map(c => {
+            const n = c === 'All' ? DOCS.length : DOCS.filter(d => d.cat === c).length;
+            return `<button class="chip ${state.cat === c ? 'on' : ''}" data-cat="${c}">${c} (${n})</button>`;
+          }).join('')}
+        </div>
+        <label class="sort-wrap">Order
+          <select class="sort" id="sort">
+            <option value="asc" ${state.sort === 'asc' ? 'selected' : ''}>Oldest first</option>
+            <option value="desc" ${state.sort === 'desc' ? 'selected' : ''}>Newest first</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid">
+        ${list.length ? list.map((d,i) => card(d,i)).join('') : '<p class="empty">No documents in this category yet.</p>'}
+      </div>
+    </section>`;
+}
+
+function docView(id){
+  const i = DOCS.findIndex(d => d.id === id);
+  const d = DOCS[i];
+  const prev = DOCS[i-1], next = DOCS[i+1];
+  return `
+    <section class="wrap">
+      <a class="back" href="#documents">← Back to documents</a>
+      <div class="doc-layout">
+        <article class="paper">
+          <div class="paper-head" style="--c:${CATS[d.cat]}">
+            <span class="tag">${d.cat}</span>
+            <h1>${d.title}</h1>
+            <p class="meta">Dated ${fmt(d.date)} · Document ${String(i+1).padStart(2,'0')} of ${DOCS.length}</p>
+          </div>
+          ${bodyOf(d).map(p => `<p>${p}</p>`).join('')}
+        </article>
+        <aside class="side">
+          <div class="side-card">
+            <p class="side-label">Download</p>
+            <button class="btn primary wide" data-dl="${d.id}">Download document</button>
+            <p class="fine">Saves a copy for your own records.</p>
+          </div>
+          <div class="side-card">
+            <p class="side-label">Navigate</p>
+            <div class="pn">
+              ${prev ? `<a href="#${prev.id}">← ${prev.title}</a>` : ''}
+              ${next ? `<a href="#${next.id}">${next.title} →</a>` : ''}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>`;
+}
+
+function setNav(name){
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+}
+
+function animateCounts(){
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count;
+    const t0 = performance.now();
+    const dur = 1200;
+    const step = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function route(){
+  const h = (location.hash || '#home').slice(1);
+  let name = 'home', html;
+  if (h.startsWith('doc-') && DOCS.some(d => d.id === h)) { name = 'documents'; html = docView(h); }
+  else if (h === 'documents') { name = 'documents'; html = docsView(); }
+  else { html = homeView(); }
+  app.innerHTML = html;
+  setNav(name);
+  progress.style.width = '0';
+  window.scrollTo(0, 0);
+  if (name === 'home') animateCounts();
+}
+
+function download(id){
+  const d = DOCS.find(x => x.id === id);
+  if (!d) return;
+  const text = [
+    d.title.toUpperCase(),
+    'Category: ' + d.cat,
+    'Date: ' + fmt(d.date),
+    'Reference: ' + d.id.toUpperCase(),
+    '',
+    ...bodyOf(d)
+  ].join('\n\n');
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = d.id + '-' + slug(d.title) + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+document.addEventListener('click', e => {
+  const dl = e.target.closest('[data-dl]');
+  if (dl) { download(dl.dataset.dl); return; }
+
+  const chip = e.target.closest('[data-cat]');
+  if (chip) {
+    state.cat = chip.dataset.cat;
+    app.innerHTML = docsView();
+    return;
+  }
+
+  const sc = e.target.closest('[data-scroll]');
+  if (sc) {
+    const target = document.getElementById(sc.dataset.scroll);
+    if (target) target.scrollIntoView({behavior:'smooth'});
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'sort') {
+    state.sort = e.target.value;
+    app.innerHTML = docsView();
+  }
+});
+
+document.addEventListener('pointermove', e => {
+  const g = e.target.closest && e.target.closest('.glass');
+  if (!g) return;
+  const r = g.getBoundingClientRect();
+  g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+window.addEventListener('scroll', () => {
+  if (!document.querySelector('.paper')) { progress.style.width = '0'; return; }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}, {passive:true});
+
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
